@@ -1,0 +1,19 @@
+test_no_answers_has_undefined_accuracy (test_abstention.AbstentionTests.test_no_answers_has_undefined_accuracy) ... ok
+test_threshold_boundary_and_answered_accuracy (test_abstention.AbstentionTests.test_threshold_boundary_and_answered_accuracy) ... ok
+test_existing_splits_are_disjoint_and_complete (test_baseline.BaselineTests.test_existing_splits_are_disjoint_and_complete) ... ok
+test_training_artifacts_and_training_only_scaling (test_baseline.BaselineTests.test_training_artifacts_and_training_only_scaling) ... ok
+test_fitting_rows_and_recomputed_routing_outputs (test_breast_cancer_experiment.BreastCancerExperimentTests.test_fitting_rows_and_recomputed_routing_outputs) ... ok
+test_split_matches_original_protocol_for_all_five_seeds (test_breast_cancer_experiment.BreastCancerExperimentTests.test_split_matches_original_protocol_for_all_five_seeds) ... ok
+test_matched_coverage_ties_use_ids_and_are_order_independent (test_breast_cancer_experiment.CascadeTests.test_matched_coverage_ties_use_ids_and_are_order_independent) ... ok
+test_no_skips_and_all_skips (test_breast_cancer_experiment.CascadeTests.test_no_skips_and_all_skips) ... ok
+test_recovered_and_introduced_errors_can_cancel (test_breast_cancer_experiment.CascadeTests.test_recovered_and_introduced_errors_can_cancel) ... ok
+test_calibration_fits_only_supplied_rows_and_cannot_refit_base (test_calibration_evaluation.CalibrationTests.test_calibration_fits_only_supplied_rows_and_cannot_refit_base) ... ok
+test_only_breast_cancer_is_enabled (test_calibration_evaluation.DatasetTests.test_only_breast_cancer_is_enabled) ... ok
+test_original_csv_matches_builtin_and_split_protocol (test_calibration_evaluation.DatasetTests.test_original_csv_matches_builtin_and_split_protocol) ... ok
+test_binary_metrics_and_empty_reliability_bins (test_calibration_evaluation.EvaluationTests.test_binary_metrics_and_empty_reliability_bins) ... ok
+test_multiclass_and_nonconsecutive_labels (test_calibration_evaluation.EvaluationTests.test_multiclass_and_nonconsecutive_labels) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.734s
+
+OK

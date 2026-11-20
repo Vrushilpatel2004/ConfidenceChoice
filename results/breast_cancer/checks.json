@@ -1,0 +1,62 @@
+[
+  {
+    "seed": 42,
+    "split_disjoint_complete": true,
+    "train_only_scaler": true,
+    "calibration_base_unchanged": true,
+    "model_predict_equals_argmax": true,
+    "cascade_accounting": true,
+    "seed42_baseline_verified": true,
+    "train_count": 341,
+    "calibration_count": 114,
+    "test_count": 114
+  },
+  {
+    "seed": 43,
+    "split_disjoint_complete": true,
+    "train_only_scaler": true,
+    "calibration_base_unchanged": true,
+    "model_predict_equals_argmax": true,
+    "cascade_accounting": true,
+    "seed42_baseline_verified": null,
+    "train_count": 341,
+    "calibration_count": 114,
+    "test_count": 114
+  },
+  {
+    "seed": 44,
+    "split_disjoint_complete": true,
+    "train_only_scaler": true,
+    "calibration_base_unchanged": true,
+    "model_predict_equals_argmax": true,
+    "cascade_accounting": true,
+    "seed42_baseline_verified": null,
+    "train_count": 341,
+    "calibration_count": 114,
+    "test_count": 114
+  },
+  {
+    "seed": 45,
+    "split_disjoint_complete": true,
+    "train_only_scaler": true,
+    "calibration_base_unchanged": true,
+    "model_predict_equals_argmax": true,
+    "cascade_accounting": true,
+    "seed42_baseline_verified": null,
+    "train_count": 341,
+    "calibration_count": 114,
+    "test_count": 114
+  },
+  {
+    "seed": 46,
+    "split_disjoint_complete": true,
+    "train_only_scaler": true,
+    "calibration_base_unchanged": true,
+    "model_predict_equals_argmax": true,
+    "cascade_accounting": true,
+    "seed42_baseline_verified": null,
+    "train_count": 341,
+    "calibration_count": 114,
+    "test_count": 114
+  }
+]

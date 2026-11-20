@@ -12,6 +12,7 @@ import joblib
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.calibration import CalibratedClassifierCV
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     accuracy_score, balanced_accuracy_score, classification_report, roc_auc_score,
@@ -19,6 +20,7 @@ from sklearn.metrics import (
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
+from sklearn.model_selection import StratifiedKFold
 
 try:
     from .data import load_data
@@ -29,14 +31,21 @@ except ImportError:  # Also support python src/baseline.py.
 DEFAULT_OUTPUT = Path(__file__).resolve().parent.parent / "results" / "baseline"
 
 
-def build_models():
+def build_models(random_state=42):
     """Return fresh, reproducible estimators with training-only preprocessing."""
     return {
         "logistic_regression": make_pipeline(
-            StandardScaler(), LogisticRegression(max_iter=2000, random_state=42)
+            StandardScaler(), LogisticRegression(max_iter=2000, random_state=random_state)
         ),
-        "random_forest": RandomForestClassifier(n_estimators=200, random_state=42),
-        "svm": make_pipeline(StandardScaler(), SVC(probability=True, random_state=42)),
+        "random_forest": RandomForestClassifier(n_estimators=200, random_state=random_state),
+        # Training-only out-of-fold probability estimation replaces deprecated
+        # SVC(probability=True). Scaling is inside CV to prevent fold leakage.
+        "svm": CalibratedClassifierCV(
+            make_pipeline(StandardScaler(), SVC(random_state=random_state)),
+            method="sigmoid",
+            cv=StratifiedKFold(n_splits=5, shuffle=True, random_state=random_state),
+            ensemble=False,
+        ),
     }
 
 

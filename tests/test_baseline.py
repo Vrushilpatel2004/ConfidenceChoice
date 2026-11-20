@@ -37,7 +37,9 @@ class BaselineTests(unittest.TestCase):
             for name in metrics.model.unique():
                 model = joblib.load(output / f"{name}.joblib")
                 if name != "random_forest":
-                    scaler = model.steps[0][1]
+                    pipeline = (model.calibrated_classifiers_[0].estimator
+                                if name == "svm" else model)
+                    scaler = pipeline.steps[0][1]
                     self.assertEqual(scaler.n_samples_seen_, len(X_train))
                     np.testing.assert_allclose(scaler.mean_, X_train.mean())
                 else:

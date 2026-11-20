@@ -1,0 +1,5 @@
+Cleanup preserved all 20 numerical tables, plots, summary, and experiment checks exactly.
+Current source-file list and hashes match manifest.json.
+Repeated seeds 42–46: all 21 generated CSV, JSON, text, and PNG files match byte for byte.
+Split, frozen calibration, original baseline, and cascade accounting assertions passed.
+All 14 retained tests pass; see tests.txt. Redundant old-runner integration test removed.
