@@ -4,6 +4,13 @@ import numpy as np
 from sklearn.metrics import accuracy_score, balanced_accuracy_score, log_loss
 
 
+def aggregate(frame, keys, metrics):
+    """Means, sample SDs (ddof=1), and nonempty counts within each group."""
+    result = frame.groupby(keys, sort=False)[metrics].agg(["mean", "std", "count"])
+    result.columns = [f"{metric}_{stat}" for metric, stat in result.columns]
+    return result.reset_index()
+
+
 def reliability_bins(y_true, probabilities, classes, n_bins=10):
     """Equal-width bins of max probability versus predicted-label correctness."""
     probabilities = np.asarray(probabilities)

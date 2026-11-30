@@ -1,7 +1,10 @@
-ConfidenceChoice | Breast Cancer Wisconsin Diagnostic only
-Protocol: stratified 341/114/114 train/calibration/test; seeds 42–46.
-Every base model is fitted on all 341 training rows; scaler fitting is training-only.
-LR sigmoid calibration is fitted only on 114 calibration rows; base model frozen.
+ConfidenceChoice | Breast Cancer Wisconsin Diagnostic
+Source: https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html
+Class meanings: {'0': 'malignant', '1': 'benign'}
+Exact duplicate feature/target rows: 0; original row-based splitting retained.
+Protocol: stratified 341/60/114 train/calibration/test; seeds 42, 43, 44, 45, 46.
+Every base model is fitted on all 341 training rows; imputation/scaling are training-only.
+LR sigmoid calibration is fitted only on 60 calibration rows; base model frozen.
 SVM reuses current build_models (training-only probability CV), not older saved SVM artifacts.
 Confidence=max(predict_proba); accept if confidence >= fixed threshold.
 Backups answer exactly the cases first-stage LR skips; combined coverage is 100%.
@@ -15,7 +18,7 @@ SEED 42: EVERY MODEL ANSWERS ALL 114 TEST CASES
              gradient_boosting      106         114    0.9298
 logistic_regression_calibrated      111         114    0.9737
 
-SEEDS 42–46: FULL-COVERAGE ACCURACY (MEAN AND SAMPLE SD)
+SEEDS 42, 43, 44, 45, 46: FULL-COVERAGE ACCURACY (MEAN AND SAMPLE SD)
                          model  accuracy_mean  accuracy_std
            logistic_regression         0.9684        0.0147
                  random_forest         0.9579        0.0169
@@ -54,7 +57,7 @@ calibrated     0.9500     random_forest        77       37          0.6754      
 calibrated     0.9900 gradient_boosting        52       62          0.4561             1.0000                  0.9516                   0.8710             0.9298                 1                  6           -5
 calibrated     0.9900     random_forest        52       62          0.4561             1.0000                  0.9516                   0.9032             0.9474                 2                  5           -3
 
-SEEDS 42–46: FIXED-THRESHOLD ROUTING MEANS
+SEEDS 42, 43, 44, 45, 46: FIXED-THRESHOLD ROUTING MEANS
    variant  threshold            backup  first_coverage_mean  accepted_accuracy_mean  first_skipped_accuracy_mean  backup_skipped_accuracy_mean  combined_accuracy_mean  combined_accuracy_std  delta_vs_first_mean  delta_vs_backup_mean
        raw     0.0000 gradient_boosting               1.0000                  0.9684                          N/A                           N/A                  0.9684                 0.0147               0.0000                0.0158
        raw     0.0000     random_forest               1.0000                  0.9684                          N/A                           N/A                  0.9684                 0.0147               0.0000                0.0105
@@ -112,7 +115,7 @@ SEED 42: MATCHED COVERAGE (LABEL-FREE TOP-K, TIES BY ROW ID)
           1.0000 calibrated gradient_boosting       114          1.0000             0.9737                     N/A                      N/A             0.9737
           1.0000 calibrated     random_forest       114          1.0000             0.9737                     N/A                      N/A             0.9737
 
-SEEDS 42–46: MATCHED-COVERAGE MEANS
+SEEDS 42, 43, 44, 45, 46: MATCHED-COVERAGE MEANS
  target_coverage    variant            backup  first_coverage_mean  accepted_accuracy_mean  first_skipped_accuracy_mean  backup_skipped_accuracy_mean  combined_accuracy_mean
           0.6000        raw gradient_boosting               0.5965                  0.9971                       0.9261                        0.8870                  0.9526
           0.6000        raw     random_forest               0.5965                  0.9971                       0.9261                        0.9000                  0.9579
@@ -139,7 +142,7 @@ SEEDS 42–46: MATCHED-COVERAGE MEANS
           1.0000 calibrated gradient_boosting               1.0000                  0.9667                          N/A                           N/A                  0.9667
           1.0000 calibrated     random_forest               1.0000                  0.9667                          N/A                           N/A                  0.9667
 
-SEEDS 42–46: LR PROBABILITY METRICS
+SEEDS 42, 43, 44, 45, 46: LR PROBABILITY METRICS
    variant  accuracy_mean  log_loss_mean  brier_score_mean  ece_10_bins_mean
        raw         0.9684         0.1062            0.0284            0.0366
 calibrated         0.9667         0.1168            0.0304            0.0393
@@ -150,7 +153,7 @@ Calibration may change predicted labels and confidence ordering; it need not imp
 Matched coverage fixes k=floor(target_coverage * 114 + 0.5), then ranks confidence without labels.
 This is a comparison diagnostic, not a deployable threshold chosen on test data.
 Thresholds, target coverages, models, and seeds are fixed before evaluating these runs.
-Means/SDs describe five overlapping splits, not independent trials or confidence intervals.
+Means/SDs describe 5 overlapping splits, not independent trials or confidence intervals.
 Subset means exclude empty subsets; summary *_count columns show contributing splits.
-Earlier seed-42 results were already inspected; this is not a new untouched final holdout.
+The Breast Cancer seed-42 test was previously inspected; these are exploratory comparisons.
 No operating threshold or best model is selected from these test results.

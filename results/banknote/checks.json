@@ -1,0 +1,212 @@
+[
+  {
+    "seed": 42,
+    "split_disjoint_complete": true,
+    "train_only_scaler": true,
+    "calibration_base_unchanged": true,
+    "train_only_imputation": null,
+    "identical_feature_vectors_train_test": 6,
+    "model_predict_equals_argmax": true,
+    "cascade_accounting": true,
+    "seed42_baseline_verified": null,
+    "preprocessing": {
+      "logistic_regression": {
+        "training_rows": 822,
+        "scaler_mean": [
+          0.4672497683698297,
+          2.0302402527980536,
+          1.3036161552189782,
+          -1.254073912895377
+        ],
+        "scaler_samples": 822
+      },
+      "random_forest": {
+        "training_rows": 822
+      },
+      "svm": {
+        "training_rows": 822,
+        "scaler_mean": [
+          0.4672497683698297,
+          2.0302402527980536,
+          1.3036161552189782,
+          -1.254073912895377
+        ],
+        "scaler_samples": 822
+      },
+      "gradient_boosting": {
+        "training_rows": 822
+      }
+    },
+    "train_count": 822,
+    "calibration_count": 275,
+    "test_count": 275
+  },
+  {
+    "seed": 43,
+    "split_disjoint_complete": true,
+    "train_only_scaler": true,
+    "calibration_base_unchanged": true,
+    "train_only_imputation": null,
+    "identical_feature_vectors_train_test": 5,
+    "model_predict_equals_argmax": true,
+    "cascade_accounting": true,
+    "seed42_baseline_verified": null,
+    "preprocessing": {
+      "logistic_regression": {
+        "training_rows": 822,
+        "scaler_mean": [
+          0.4239971076642336,
+          2.06202500243309,
+          1.269187576277372,
+          -1.2392561397810218
+        ],
+        "scaler_samples": 822
+      },
+      "random_forest": {
+        "training_rows": 822
+      },
+      "svm": {
+        "training_rows": 822,
+        "scaler_mean": [
+          0.4239971076642336,
+          2.06202500243309,
+          1.269187576277372,
+          -1.2392561397810218
+        ],
+        "scaler_samples": 822
+      },
+      "gradient_boosting": {
+        "training_rows": 822
+      }
+    },
+    "train_count": 822,
+    "calibration_count": 275,
+    "test_count": 275
+  },
+  {
+    "seed": 44,
+    "split_disjoint_complete": true,
+    "train_only_scaler": true,
+    "calibration_base_unchanged": true,
+    "train_only_imputation": null,
+    "identical_feature_vectors_train_test": 2,
+    "model_predict_equals_argmax": true,
+    "cascade_accounting": true,
+    "seed42_baseline_verified": null,
+    "preprocessing": {
+      "logistic_regression": {
+        "training_rows": 822,
+        "scaler_mean": [
+          0.46153284963503655,
+          2.021566504278832,
+          1.2938858394160586,
+          -1.2285079986618004
+        ],
+        "scaler_samples": 822
+      },
+      "random_forest": {
+        "training_rows": 822
+      },
+      "svm": {
+        "training_rows": 822,
+        "scaler_mean": [
+          0.46153284963503655,
+          2.021566504278832,
+          1.2938858394160586,
+          -1.2285079986618004
+        ],
+        "scaler_samples": 822
+      },
+      "gradient_boosting": {
+        "training_rows": 822
+      }
+    },
+    "train_count": 822,
+    "calibration_count": 275,
+    "test_count": 275
+  },
+  {
+    "seed": 45,
+    "split_disjoint_complete": true,
+    "train_only_scaler": true,
+    "calibration_base_unchanged": true,
+    "train_only_imputation": null,
+    "identical_feature_vectors_train_test": 4,
+    "model_predict_equals_argmax": true,
+    "cascade_accounting": true,
+    "seed42_baseline_verified": null,
+    "preprocessing": {
+      "logistic_regression": {
+        "training_rows": 822,
+        "scaler_mean": [
+          0.40773325729927,
+          2.0548434582934307,
+          1.3112126102068127,
+          -1.234419458272506
+        ],
+        "scaler_samples": 822
+      },
+      "random_forest": {
+        "training_rows": 822
+      },
+      "svm": {
+        "training_rows": 822,
+        "scaler_mean": [
+          0.40773325729927,
+          2.0548434582934307,
+          1.3112126102068127,
+          -1.234419458272506
+        ],
+        "scaler_samples": 822
+      },
+      "gradient_boosting": {
+        "training_rows": 822
+      }
+    },
+    "train_count": 822,
+    "calibration_count": 275,
+    "test_count": 275
+  },
+  {
+    "seed": 46,
+    "split_disjoint_complete": true,
+    "train_only_scaler": true,
+    "calibration_base_unchanged": true,
+    "train_only_imputation": null,
+    "identical_feature_vectors_train_test": 6,
+    "model_predict_equals_argmax": true,
+    "cascade_accounting": true,
+    "seed42_baseline_verified": null,
+    "preprocessing": {
+      "logistic_regression": {
+        "training_rows": 822,
+        "scaler_mean": [
+          0.5261788487834551,
+          2.0322450578068123,
+          1.2008629058272506,
+          -1.133782292214112
+        ],
+        "scaler_samples": 822
+      },
+      "random_forest": {
+        "training_rows": 822
+      },
+      "svm": {
+        "training_rows": 822,
+        "scaler_mean": [
+          0.5261788487834551,
+          2.0322450578068123,
+          1.2008629058272506,
+          -1.133782292214112
+        ],
+        "scaler_samples": 822
+      },
+      "gradient_boosting": {
+        "training_rows": 822
+      }
+    },
+    "train_count": 822,
+    "calibration_count": 275,
+    "test_count": 275
+  }
+]

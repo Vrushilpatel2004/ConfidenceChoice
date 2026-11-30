@@ -1,0 +1,46 @@
+{
+  "dataset": "breast_cancer",
+  "passed": true,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "prediction_rows": 570,
+  "standalone_rows": 25,
+  "selective_rows": 70,
+  "cascade_rows": 140,
+  "matched_rows": 120,
+  "checks": [
+    "source and data hashes",
+    "split disjointness and exact row IDs",
+    "training preprocessing statistics",
+    "frozen-calibration runtime checks",
+    "probability/label/confidence alignment",
+    "threshold >= boundary",
+    "matched answered counts",
+    "empty-subset N/A",
+    "accepted correct + routed backup correct",
+    "recovered and introduced errors",
+    "aggregate means, sample SDs, and counts",
+    "paired matched comparisons"
+  ],
+  "input_sha256": {
+    "full_coverage.csv": "d915a1400819b6978aeb471f4ada506b0dcf6e70a3201261deebb188eb779ab4",
+    "calibration_metrics.csv": "d0b404c978a475a686c57d4426c4a69a38ba6e66b17d8cbfb72238a079c085ed",
+    "abstention.csv": "4f02dfd904310c73efc9fc54cbcfa0e8048fcec7f0abbc5d3170703c7581bb32",
+    "cascade_thresholds.csv": "fd2883cb57da982f9e47a63781081b0ef8a3f18e8ddd9ef09f15f149c97f0aa9",
+    "matched_coverage.csv": "52746a904fd027fbbbfaa7e4c8e51ba0dee8058295ec870d281ccf146247b096",
+    "reliability.csv": "06a8c7e044c2f1d604a89e0e0e11c23220989a1a9f95a2750f1f8c339b692f29",
+    "test_predictions.csv": "945d1570e8f66ae8fd3c4d8aab0c02583dd2b20c15f425780ae618c641f8b4a4",
+    "routing.csv": "0bb3b404b5e627ad6a96e349a813c28d09e4dd1e0522a6ca8e664d7f825b9199",
+    "full_coverage_summary.csv": "bfcbf6daa60bd8b0b08abe4a20b0f74d05b229e07a709c2126919a424ef2948d",
+    "calibration_metrics_summary.csv": "3e9da978ea30f19eeacf4abdd9f58f593db85e664f6778072ccf6ac6f6f3584a",
+    "cascade_thresholds_summary.csv": "3b95e8e19ed8eeb4358041eedee430ce912c0670f56d58a1d3498dcf0923a72e",
+    "matched_coverage_summary.csv": "f5681b192147918a8e48d7de8d74b0fb54aebc0a304436e08d69eec72bbd4117",
+    "cascade_outcomes.csv": "322469f24fe01be032a5188b37378f894bdf5a780f8fd3063125b1cf47a2862a",
+    "matched_calibration_comparison.csv": "f72e96fe8d5ac8425f041c4b345ed4823aa53c3e86da4bf48e850523d8293b47"
+  }
+}

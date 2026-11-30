@@ -1,0 +1,126 @@
+{
+  "datasets": [
+    "breast_cancer",
+    "pima",
+    "banknote"
+  ],
+  "dataset_pooling": "none; every grouping includes dataset",
+  "units": "accuracy, coverage, Brier, log loss, ECE and differences are unscaled numeric values; accuracy/coverage use proportions",
+  "standard_deviation": "sample SD across seeds, ddof=1; not an independent-trial confidence interval",
+  "undefined_accuracy": "blank/NaN, never zero; *_count records nonempty seeds, seed_count records all seeds",
+  "difference_direction": "standalone_differences: combined minus standalone; matched pairs: calibrated minus raw",
+  "paired_statistics": "subtract within the same dataset/seed/setting, then compute mean and SD of those differences",
+  "tie_tolerance": 1e-12,
+  "threshold_selection": "none; all fixed settings retained, including ties and losses",
+  "ece": "top-label ECE in ten equal-width bins",
+  "brier": "half the multiclass squared-error sum; ordinary binary Brier here",
+  "inputs": {
+    "breast_cancer": {
+      "manifest_sha256": "617ec619e98e68f3a617487c983a8bbbd779671940c5097bbded6dc24cc730cb",
+      "tables_sha256": {
+        "full_coverage.csv": "d915a1400819b6978aeb471f4ada506b0dcf6e70a3201261deebb188eb779ab4",
+        "calibration_metrics.csv": "d0b404c978a475a686c57d4426c4a69a38ba6e66b17d8cbfb72238a079c085ed",
+        "abstention.csv": "4f02dfd904310c73efc9fc54cbcfa0e8048fcec7f0abbc5d3170703c7581bb32",
+        "cascade_thresholds.csv": "fd2883cb57da982f9e47a63781081b0ef8a3f18e8ddd9ef09f15f149c97f0aa9",
+        "matched_coverage.csv": "52746a904fd027fbbbfaa7e4c8e51ba0dee8058295ec870d281ccf146247b096",
+        "reliability.csv": "06a8c7e044c2f1d604a89e0e0e11c23220989a1a9f95a2750f1f8c339b692f29",
+        "test_predictions.csv": "945d1570e8f66ae8fd3c4d8aab0c02583dd2b20c15f425780ae618c641f8b4a4",
+        "routing.csv": "0bb3b404b5e627ad6a96e349a813c28d09e4dd1e0522a6ca8e664d7f825b9199",
+        "full_coverage_summary.csv": "bfcbf6daa60bd8b0b08abe4a20b0f74d05b229e07a709c2126919a424ef2948d",
+        "calibration_metrics_summary.csv": "3e9da978ea30f19eeacf4abdd9f58f593db85e664f6778072ccf6ac6f6f3584a",
+        "cascade_thresholds_summary.csv": "3b95e8e19ed8eeb4358041eedee430ce912c0670f56d58a1d3498dcf0923a72e",
+        "matched_coverage_summary.csv": "f5681b192147918a8e48d7de8d74b0fb54aebc0a304436e08d69eec72bbd4117",
+        "cascade_outcomes.csv": "322469f24fe01be032a5188b37378f894bdf5a780f8fd3063125b1cf47a2862a",
+        "matched_calibration_comparison.csv": "f72e96fe8d5ac8425f041c4b345ed4823aa53c3e86da4bf48e850523d8293b47"
+      },
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "class_labels": {
+        "0": "malignant",
+        "1": "benign"
+      },
+      "rows": 569,
+      "duplicate_feature_target_rows": 0
+    },
+    "pima": {
+      "manifest_sha256": "61ffd0c6cef16e944299f5e18403c72549e4319c26207c1eb442406f481cd463",
+      "tables_sha256": {
+        "full_coverage.csv": "f5f4a1e16863afa0ed06df4e87434665ce7c9df59d69bd2893ed03685415f999",
+        "calibration_metrics.csv": "9ee9ab947ee6d5fd2212275d366a8e52c116bd5e5b78135c2975a07fdb1c6e50",
+        "abstention.csv": "f38d28e6d62cf0dd6559f537d8ba0e80a6dd55becd0b9e6a2fdbd33d1e3b6cd2",
+        "cascade_thresholds.csv": "bd327646e0e0dd0e3276320043845a75b3ee84ddb1b4a2a3dba476085084359f",
+        "matched_coverage.csv": "833d493375bf81b1a2edf9de13d830d3093ea983ff7286ad72c33adcf4a80618",
+        "reliability.csv": "589530f42cc8c84e299b79bc64cbe48f60b84c19cdcad17cf6029462f2bfb0ec",
+        "test_predictions.csv": "18f725130586c88e8ce62f34e5c508ea91507442642088daea7b0ba4b0245dd4",
+        "routing.csv": "f8192ca343eef651c56c54e308b70d26fdc235393592ba74d29a2d41b06992bf",
+        "full_coverage_summary.csv": "287ca6abd9f2a6001a3bea81eb778ea1e0501b26f759f14ac710eb98a824e4f7",
+        "calibration_metrics_summary.csv": "4a19a519a5317cb0690d85afe450a556c12f70fbdd16bde7ecfc3e5b012ef316",
+        "cascade_thresholds_summary.csv": "d1f0532c47adec60343a91f55988d605e3f55f5e12d96f22eb51d3a3620ad6a6",
+        "matched_coverage_summary.csv": "7fd549b5cad21f880910b0273dd30547621f09a3ad5e8e28d710318810dd94a1",
+        "cascade_outcomes.csv": "efcdf1ffdd98669f87c5981be3218f38b24d08112336a2481f37994729e33c7c",
+        "matched_calibration_comparison.csv": "51dc1a670685050bde35ce6a527114deb6611d8aa4e6812cd73dbd680654f5c4"
+      },
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "class_labels": {
+        "0": "no diabetes",
+        "1": "diabetes"
+      },
+      "rows": 768,
+      "duplicate_feature_target_rows": 0
+    },
+    "banknote": {
+      "manifest_sha256": "7130868bd80d7c42d6e5e4c6e3ae6a4755587404c476103c49765befdc9b4150",
+      "tables_sha256": {
+        "full_coverage.csv": "952e459d3e887a13761661544170a5bc662b50cbcc899c0096e381dc8b94c7a9",
+        "calibration_metrics.csv": "18232b6cf6fe6fb416b313df4d3178ce31e0cf771c997c70b5f08a2c49d3d47d",
+        "abstention.csv": "f87b1859b78b22710b05321182e63c67a9d8a0b17b322a0482eb447849e706f3",
+        "cascade_thresholds.csv": "4c54cce1e6146c930fab2706869ada0f5894681338b448501dfc422757cc0baa",
+        "matched_coverage.csv": "172a0c915cfd97cf5200d67c31480e8f17e5b5fd566c10a4c927ed2cb1f228d8",
+        "reliability.csv": "605cce3b964548a7437a9a0c930af0e0c58e094cd877f0d0f50dae05607632d7",
+        "test_predictions.csv": "1615dd2f22a070cf8cb2d1e85a79f1349446af56b02b28f47ce2dec6cb15b8b0",
+        "routing.csv": "068c4d0fe248042bb1100cc53fb7a9e361614961c54a8b26ec031fea699fd7cc",
+        "full_coverage_summary.csv": "f4903173e2c5b3068978f1c64a2a86186064659d5b69b3fd2b4c21f15ea0f40b",
+        "calibration_metrics_summary.csv": "76bdda6c76289d9d594c437d9bcc95ebb51bae8576576fe5b2d3ac5786fca03c",
+        "cascade_thresholds_summary.csv": "cabc035f5c0bb4f14f12130c23deedd8fbc1df50fa5290339918c62587335b08",
+        "matched_coverage_summary.csv": "b8c2d8f3c05e42e31e17f2753f9a39365b9be0afedbe71c2ea364d59f60e3283",
+        "cascade_outcomes.csv": "bfdf048b69a43d1b963db7dd2dbfef117112c166e6a6434a2a5b94257e918049",
+        "matched_calibration_comparison.csv": "0da6f72a08c2ffba4c56e7ecead98809df2718a43366db5aa04cc5aaeecb215a"
+      },
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "class_labels": {
+        "0": "genuine",
+        "1": "forged"
+      },
+      "rows": 1372,
+      "duplicate_feature_target_rows": 24
+    }
+  },
+  "output_rows": {
+    "standalone_accuracy": 15,
+    "selective_accuracy": 42,
+    "combined_accuracy": 84,
+    "calibration_metrics": 6,
+    "matched_coverage": 72,
+    "standalone_differences": 420,
+    "matched_pairs": 180,
+    "matched_paired_summary": 36
+  },
+  "verification": "input tables verified against case-level predictions and routing before aggregation; CSV read-back verified"
+}

@@ -40,16 +40,26 @@ regenerate them when needed. Current experiment outputs are described below.
 
 ## Complete experiment
 
-Only Breast Cancer Wisconsin is enabled. Run the complete experiment:
+Run all three datasets (Breast Cancer Wisconsin, Pima Diabetes, and UCI
+Banknote Authentication):
 
 ```sh
-.venv/bin/python -m src.breast_cancer_experiment
+.venv/bin/python -m src.experiment
 ```
+
+The original `.venv/bin/python -m src.breast_cancer_experiment` command remains
+available. Use `--datasets breast_cancer`, `--datasets pima`, or
+`--datasets banknote` with the shared runner to restrict a run.
 
 The experiment preserves the stratified 60/20/20 split and repeats seeds
 42–46. Logistic regression, random forest, gradient boosting, and SVM are
 fitted only on training rows. Logistic regression sigmoid calibration uses
-only calibration rows and freezes the trained classifier and scaler.
+only calibration rows and freezes the trained classifier and preprocessing.
+For Pima, zeros in glucose, blood pressure, skin thickness, insulin, and BMI
+become missing; zero pregnancies remain valid. Median imputation is fitted
+inside every Pima model pipeline, including each SVM training fold. Scaling
+is inside the logistic regression and SVM pipelines. Banknote's official URL,
+hash, attribution, and class meanings are in `data/banknote_source.json`.
 
 Fixed confidence thresholds are 0.00, 0.60, 0.70, 0.80, 0.90, 0.95, and 0.99.
 Random forest and gradient boosting are evaluated on exactly the test cases
@@ -61,12 +71,26 @@ logistic regression. Selection uses confidence only, with ties broken by row
 ID. This is a diagnostic comparison, not threshold tuning using test labels.
 No model or operating threshold is selected from test results.
 
-Outputs are in `results/breast_cancer/`: complete tables in `summary.txt`,
+Outputs are in `results/<dataset>/`: complete tables in `summary.txt`,
 per-seed and aggregate CSVs, case-level predictions and routing, split IDs
-and source hashes in `manifest.json`, and invariant checks in `checks.json`.
+and source hashes in `manifest.json`, fixed settings in `settings.json`, and
+invariant checks in `checks.json`.
 Four PNG plots show accuracy versus coverage, matched coverage, combined-system
 accuracy, and reliability. Use `--output-dir PATH` to write elsewhere or
 `--no-plots` to skip figures.
+
+The all-dataset command also audits saved tables against predictions and case-ID
+routing, then writes eight dataset-separated CSVs under `results/comparison/`.
+These cover standalone accuracy, selective coverage/accuracy, combined accuracy,
+differences against every standalone model, calibration metrics, and paired
+matched-coverage comparisons. Differences are calculated within each seed
+before their mean and sample SD. Empty-subset accuracies remain blank, with
+nonempty-seed counts. `metadata.json` records units, signs, and input hashes.
+To audit and rebuild comparisons without retraining:
+
+```sh
+.venv/bin/python -m src.comparison
+```
 
 Brier score is the ordinary binary squared probability error. ECE is the
 count-weighted absolute gap between mean top-label confidence and fraction

@@ -1,0 +1,452 @@
+[
+  {
+    "seed": 42,
+    "split_disjoint_complete": true,
+    "train_only_scaler": true,
+    "calibration_base_unchanged": true,
+    "train_only_imputation": true,
+    "identical_feature_vectors_train_test": 0,
+    "model_predict_equals_argmax": true,
+    "cascade_accounting": true,
+    "seed42_baseline_verified": null,
+    "preprocessing": {
+      "logistic_regression": {
+        "training_rows": 460,
+        "imputation_medians": [
+          3.0,
+          117.0,
+          72.0,
+          30.0,
+          125.0,
+          32.4,
+          0.389,
+          29.0
+        ],
+        "scaler_mean": [
+          3.776086956521739,
+          121.81304347826087,
+          71.8586956521739,
+          29.595652173913045,
+          137.8521739130435,
+          32.46521739130435,
+          0.4845152173913044,
+          33.10217391304348
+        ],
+        "scaler_samples": 460
+      },
+      "random_forest": {
+        "training_rows": 460,
+        "imputation_medians": [
+          3.0,
+          117.0,
+          72.0,
+          30.0,
+          125.0,
+          32.4,
+          0.389,
+          29.0
+        ]
+      },
+      "svm": {
+        "training_rows": 460,
+        "imputation_medians": [
+          3.0,
+          117.0,
+          72.0,
+          30.0,
+          125.0,
+          32.4,
+          0.389,
+          29.0
+        ],
+        "scaler_mean": [
+          3.776086956521739,
+          121.81304347826087,
+          71.8586956521739,
+          29.595652173913045,
+          137.8521739130435,
+          32.46521739130435,
+          0.4845152173913044,
+          33.10217391304348
+        ],
+        "scaler_samples": 460
+      },
+      "gradient_boosting": {
+        "training_rows": 460,
+        "imputation_medians": [
+          3.0,
+          117.0,
+          72.0,
+          30.0,
+          125.0,
+          32.4,
+          0.389,
+          29.0
+        ]
+      }
+    },
+    "train_count": 460,
+    "calibration_count": 154,
+    "test_count": 154
+  },
+  {
+    "seed": 43,
+    "split_disjoint_complete": true,
+    "train_only_scaler": true,
+    "calibration_base_unchanged": true,
+    "train_only_imputation": true,
+    "identical_feature_vectors_train_test": 0,
+    "model_predict_equals_argmax": true,
+    "cascade_accounting": true,
+    "seed42_baseline_verified": null,
+    "preprocessing": {
+      "logistic_regression": {
+        "training_rows": 460,
+        "imputation_medians": [
+          3.0,
+          116.0,
+          72.0,
+          30.0,
+          122.5,
+          32.4,
+          0.369,
+          29.0
+        ],
+        "scaler_mean": [
+          3.767391304347826,
+          120.26521739130435,
+          72.21304347826087,
+          29.534782608695654,
+          142.10434782608695,
+          32.44760869565218,
+          0.4675652173913043,
+          32.982608695652175
+        ],
+        "scaler_samples": 460
+      },
+      "random_forest": {
+        "training_rows": 460,
+        "imputation_medians": [
+          3.0,
+          116.0,
+          72.0,
+          30.0,
+          122.5,
+          32.4,
+          0.369,
+          29.0
+        ]
+      },
+      "svm": {
+        "training_rows": 460,
+        "imputation_medians": [
+          3.0,
+          116.0,
+          72.0,
+          30.0,
+          122.5,
+          32.4,
+          0.369,
+          29.0
+        ],
+        "scaler_mean": [
+          3.767391304347826,
+          120.26521739130435,
+          72.21304347826087,
+          29.534782608695654,
+          142.10434782608695,
+          32.44760869565218,
+          0.4675652173913043,
+          32.982608695652175
+        ],
+        "scaler_samples": 460
+      },
+      "gradient_boosting": {
+        "training_rows": 460,
+        "imputation_medians": [
+          3.0,
+          116.0,
+          72.0,
+          30.0,
+          122.5,
+          32.4,
+          0.369,
+          29.0
+        ]
+      }
+    },
+    "train_count": 460,
+    "calibration_count": 154,
+    "test_count": 154
+  },
+  {
+    "seed": 44,
+    "split_disjoint_complete": true,
+    "train_only_scaler": true,
+    "calibration_base_unchanged": true,
+    "train_only_imputation": true,
+    "identical_feature_vectors_train_test": 0,
+    "model_predict_equals_argmax": true,
+    "cascade_accounting": true,
+    "seed42_baseline_verified": null,
+    "preprocessing": {
+      "logistic_regression": {
+        "training_rows": 460,
+        "imputation_medians": [
+          3.0,
+          117.0,
+          72.0,
+          29.0,
+          128.0,
+          32.25,
+          0.3745,
+          30.0
+        ],
+        "scaler_mean": [
+          3.8130434782608695,
+          122.22826086956522,
+          72.57391304347826,
+          29.406521739130437,
+          140.25434782608696,
+          32.38282608695652,
+          0.46939565217391305,
+          33.48478260869565
+        ],
+        "scaler_samples": 460
+      },
+      "random_forest": {
+        "training_rows": 460,
+        "imputation_medians": [
+          3.0,
+          117.0,
+          72.0,
+          29.0,
+          128.0,
+          32.25,
+          0.3745,
+          30.0
+        ]
+      },
+      "svm": {
+        "training_rows": 460,
+        "imputation_medians": [
+          3.0,
+          117.0,
+          72.0,
+          29.0,
+          128.0,
+          32.25,
+          0.3745,
+          30.0
+        ],
+        "scaler_mean": [
+          3.8130434782608695,
+          122.22826086956522,
+          72.57391304347826,
+          29.406521739130437,
+          140.25434782608696,
+          32.38282608695652,
+          0.46939565217391305,
+          33.48478260869565
+        ],
+        "scaler_samples": 460
+      },
+      "gradient_boosting": {
+        "training_rows": 460,
+        "imputation_medians": [
+          3.0,
+          117.0,
+          72.0,
+          29.0,
+          128.0,
+          32.25,
+          0.3745,
+          30.0
+        ]
+      }
+    },
+    "train_count": 460,
+    "calibration_count": 154,
+    "test_count": 154
+  },
+  {
+    "seed": 45,
+    "split_disjoint_complete": true,
+    "train_only_scaler": true,
+    "calibration_base_unchanged": true,
+    "train_only_imputation": true,
+    "identical_feature_vectors_train_test": 0,
+    "model_predict_equals_argmax": true,
+    "cascade_accounting": true,
+    "seed42_baseline_verified": null,
+    "preprocessing": {
+      "logistic_regression": {
+        "training_rows": 460,
+        "imputation_medians": [
+          3.0,
+          117.5,
+          72.0,
+          29.0,
+          126.0,
+          32.4,
+          0.379,
+          29.0
+        ],
+        "scaler_mean": [
+          3.8152173913043477,
+          121.8804347826087,
+          72.10217391304347,
+          29.119565217391305,
+          143.08478260869566,
+          32.493043478260866,
+          0.4875434782608696,
+          33.15652173913043
+        ],
+        "scaler_samples": 460
+      },
+      "random_forest": {
+        "training_rows": 460,
+        "imputation_medians": [
+          3.0,
+          117.5,
+          72.0,
+          29.0,
+          126.0,
+          32.4,
+          0.379,
+          29.0
+        ]
+      },
+      "svm": {
+        "training_rows": 460,
+        "imputation_medians": [
+          3.0,
+          117.5,
+          72.0,
+          29.0,
+          126.0,
+          32.4,
+          0.379,
+          29.0
+        ],
+        "scaler_mean": [
+          3.8152173913043477,
+          121.8804347826087,
+          72.10217391304347,
+          29.119565217391305,
+          143.08478260869566,
+          32.493043478260866,
+          0.4875434782608696,
+          33.15652173913043
+        ],
+        "scaler_samples": 460
+      },
+      "gradient_boosting": {
+        "training_rows": 460,
+        "imputation_medians": [
+          3.0,
+          117.5,
+          72.0,
+          29.0,
+          126.0,
+          32.4,
+          0.379,
+          29.0
+        ]
+      }
+    },
+    "train_count": 460,
+    "calibration_count": 154,
+    "test_count": 154
+  },
+  {
+    "seed": 46,
+    "split_disjoint_complete": true,
+    "train_only_scaler": true,
+    "calibration_base_unchanged": true,
+    "train_only_imputation": true,
+    "identical_feature_vectors_train_test": 0,
+    "model_predict_equals_argmax": true,
+    "cascade_accounting": true,
+    "seed42_baseline_verified": null,
+    "preprocessing": {
+      "logistic_regression": {
+        "training_rows": 460,
+        "imputation_medians": [
+          3.0,
+          116.5,
+          72.0,
+          30.0,
+          120.0,
+          32.0,
+          0.3615,
+          29.0
+        ],
+        "scaler_mean": [
+          3.8152173913043477,
+          121.52173913043478,
+          72.55217391304348,
+          29.441304347826087,
+          136.33260869565217,
+          32.52217391304348,
+          0.47294782608695646,
+          33.31739130434783
+        ],
+        "scaler_samples": 460
+      },
+      "random_forest": {
+        "training_rows": 460,
+        "imputation_medians": [
+          3.0,
+          116.5,
+          72.0,
+          30.0,
+          120.0,
+          32.0,
+          0.3615,
+          29.0
+        ]
+      },
+      "svm": {
+        "training_rows": 460,
+        "imputation_medians": [
+          3.0,
+          116.5,
+          72.0,
+          30.0,
+          120.0,
+          32.0,
+          0.3615,
+          29.0
+        ],
+        "scaler_mean": [
+          3.8152173913043477,
+          121.52173913043478,
+          72.55217391304348,
+          29.441304347826087,
+          136.33260869565217,
+          32.52217391304348,
+          0.47294782608695646,
+          33.31739130434783
+        ],
+        "scaler_samples": 460
+      },
+      "gradient_boosting": {
+        "training_rows": 460,
+        "imputation_medians": [
+          3.0,
+          116.5,
+          72.0,
+          30.0,
+          120.0,
+          32.0,
+          0.3615,
+          29.0
+        ]
+      }
+    },
+    "train_count": 460,
+    "calibration_count": 154,
+    "test_count": 154
+  }
+]

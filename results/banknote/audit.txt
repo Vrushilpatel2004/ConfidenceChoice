@@ -1,0 +1,15 @@
+banknote: saved-output audit passed across 5 seeds.
+Verified 25 standalone, 70 selective, 140 cascade, and 120 matched rows.
+source and data hashes
+split disjointness and exact row IDs
+training preprocessing statistics
+frozen-calibration runtime checks
+probability/label/confidence alignment
+threshold >= boundary
+matched answered counts
+empty-subset N/A
+accepted correct + routed backup correct
+recovered and introduced errors
+aggregate means, sample SDs, and counts
+paired matched comparisons
+See audit.json for input hashes and counts.

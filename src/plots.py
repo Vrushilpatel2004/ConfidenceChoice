@@ -11,20 +11,29 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 
-def plot_breast_cancer_results(frames, output):
+def plot_experiment_results(frames, output, dataset_title="Breast Cancer", seeds=(42, 43, 44, 45, 46)):
     """Focused raw/calibrated LR and routed-backup comparisons."""
     from matplotlib.ticker import PercentFormatter
 
     colors = {"raw": "tab:blue", "calibrated": "tab:orange"}
+    first_seed = seeds[0]
+    seed_range = str(first_seed) if len(seeds) == 1 else f"{first_seed}–{seeds[-1]}"
+    minimum = min(frames["abstention"].accuracy.min(), frames["matched_coverage"].accepted_accuracy.min(),
+                  frames["matched_coverage"].combined_accuracy.min(), frames["full_coverage"].accuracy.min())
+    accuracy_floor = 0.90 if dataset_title == "Breast Cancer" else max(0, minimum - 0.05)
     abstention = frames["abstention"]
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.5))
-    for axis, seed in zip(axes, (42, None)):
+    for axis, seed in zip(axes, (first_seed, None)):
         subset = abstention if seed is None else abstention[abstention.seed == seed]
         for variant, group in subset.groupby("variant", sort=False):
             curve = group.groupby("threshold")[["coverage", "accuracy"]].mean()
+            counts = group.groupby("threshold")["accuracy"].count()
+            curve = curve.loc[counts == group.seed.nunique()]
             axis.plot(curve.coverage, curve.accuracy, "o-", label=variant, color=colors[variant])
             if seed is not None:
                 for threshold in (0.0, 0.8, 0.99):
+                    if threshold not in curve.index:
+                        continue
                     point = curve.loc[threshold]
                     offset = (-48, 10 if variant == "raw" else -16) if threshold == 0 else (
                         0, -16 if variant == "raw" else 8
@@ -32,13 +41,13 @@ def plot_breast_cancer_results(frames, output):
                     axis.annotate(f"t={threshold:.2f}", (point.coverage, point.accuracy),
                                   xytext=offset,
                                   textcoords="offset points", fontsize=8)
-        axis.set(title="Seed 42" if seed is not None else "Mean across seeds 42–46",
-                 xlabel="First-model coverage", ylabel="Accuracy among accepted cases", ylim=(0.90, 1.015))
+        axis.set(title=f"Seed {first_seed}" if seed is not None else f"Mean across seeds {seed_range}",
+                 xlabel="First-model coverage", ylabel="Accuracy among accepted cases", ylim=(accuracy_floor, 1.015))
         axis.xaxis.set_major_formatter(PercentFormatter(1))
         axis.yaxis.set_major_formatter(PercentFormatter(1))
         axis.grid(alpha=0.25)
         axis.legend()
-    fig.suptitle("Breast Cancer: logistic regression, fixed confidence thresholds")
+    fig.suptitle(f"{dataset_title}: logistic regression, fixed confidence thresholds")
     fig.tight_layout()
     fig.savefig(output / "accuracy_coverage.png", dpi=180)
     plt.close(fig)
@@ -57,13 +66,13 @@ def plot_breast_cancer_results(frames, output):
             axis.plot(curve.first_coverage, curve.combined_accuracy, "o-", color=colors[variant], label=variant)
         axis.set(title=f"Backup: {backup.replace('_', ' ')}", ylabel="Combined-system accuracy")
     for axis in axes:
-        axis.set(xlabel="First-model coverage (matched top-k)", ylim=(0.90, 1.015))
+        axis.set(xlabel="First-model coverage (matched top-k)", ylim=(accuracy_floor, 1.015))
         axis.set_xticks([0.6, 0.7, 0.8, 0.9, 1.0])
         axis.xaxis.set_major_formatter(PercentFormatter(1))
         axis.yaxis.set_major_formatter(PercentFormatter(1))
         axis.grid(alpha=0.25)
         axis.legend()
-    fig.suptitle("Matched coverage: means across seeds 42–46; no label-based selection")
+    fig.suptitle(f"{dataset_title}: matched coverage, seeds {seed_range}; no label-based selection")
     fig.tight_layout()
     fig.savefig(output / "matched_coverage.png", dpi=180)
     plt.close(fig)
@@ -81,22 +90,22 @@ def plot_breast_cancer_results(frames, output):
         axis.axhline(full_means[first_model], color="black", linestyle="--", label="first LR alone")
         axis.axhline(full_means["svm"], color="purple", linestyle="-.", label="SVM alone")
         axis.set(title=f"{variant} first-stage LR", xlabel="Fixed confidence threshold",
-                 ylabel="Accuracy on all test cases", ylim=(0.90, 1.015))
+                 ylabel="Accuracy on all test cases", ylim=(accuracy_floor, 1.015))
         axis.yaxis.set_major_formatter(PercentFormatter(1))
         axis.grid(alpha=0.25)
         axis.legend(fontsize=8)
-    fig.suptitle("Full-system accuracy, means across seeds 42–46 (all cases answered)")
+    fig.suptitle(f"{dataset_title}: full-system accuracy, seeds {seed_range} (all cases answered)")
     fig.tight_layout()
     fig.savefig(output / "cascade_accuracy.png", dpi=180)
     plt.close(fig)
 
     fig, axis = plt.subplots(figsize=(6, 5))
     bins = frames["reliability"]
-    for variant, group in bins[bins.seed == 42].groupby("variant", sort=False):
+    for variant, group in bins[bins.seed == first_seed].groupby("variant", sort=False):
         occupied = group[group["count"] > 0]
         axis.plot(occupied.mean_confidence, occupied.fraction_correct, "o-", label=variant, color=colors[variant])
     axis.plot([0, 1], [0, 1], "--", color="gray", label="ideal")
-    axis.set(title="LR top-label reliability, seed 42\n10 equal-width confidence bins",
+    axis.set(title=f"{dataset_title}: LR reliability, seed {first_seed}\n10 equal-width confidence bins",
              xlabel="Mean confidence", ylabel="Fraction correct", xlim=(0.45, 1.01), ylim=(0, 1.02))
     axis.legend()
     axis.grid(alpha=0.25)

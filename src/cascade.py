@@ -1,6 +1,7 @@
 """Evaluate a first classifier and a backup on one shared held-out test set."""
 
 import numpy as np
+import operator
 
 
 def matched_coverage_mask(confidence, sample_indices, answered_count):
@@ -11,6 +12,14 @@ def matched_coverage_mask(confidence, sample_indices, answered_count):
     """
     confidence = np.asarray(confidence)
     sample_indices = np.asarray(sample_indices)
+    if confidence.ndim != 1 or sample_indices.ndim != 1:
+        raise ValueError("Confidence and sample IDs must be one-dimensional")
+    if not np.isfinite(confidence).all() or ((confidence < 0) | (confidence > 1)).any():
+        raise ValueError("Confidence must contain finite probabilities")
+    try:
+        answered_count = operator.index(answered_count)
+    except TypeError as error:
+        raise ValueError("Answered count must be an integer") from error
     if len(confidence) != len(sample_indices) or len(np.unique(sample_indices)) != len(sample_indices):
         raise ValueError("Confidence and unique sample IDs must have equal length")
     if not 0 <= answered_count <= len(confidence):
@@ -50,6 +59,9 @@ def summarize_cascade(y_true, first_predictions, backup_predictions, accepted):
         "backup_skipped_accuracy": float(backup_correct[skipped].mean()) if skipped.any() else None,
         "first_full_accuracy": float(first_correct.mean()),
         "backup_full_accuracy": float(backup_correct.mean()),
+        "accepted_correct": int((accepted & first_correct).sum()),
+        "first_skipped_correct": int((skipped & first_correct).sum()),
+        "backup_skipped_correct": int((skipped & backup_correct).sum()),
         "combined_correct": int(combined_correct.sum()),
         "combined_accuracy": float(combined_correct.mean()),
         "recovered_errors": recovered,

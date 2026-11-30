@@ -1,0 +1,159 @@
+ConfidenceChoice | UCI Banknote Authentication
+Source: https://archive.ics.uci.edu/ml/machine-learning-databases/00267/data_banknote_authentication.txt
+Class meanings: {'0': 'genuine', '1': 'forged'}
+Exact duplicate feature/target rows: 24; original row-based splitting retained.
+Protocol: stratified 822/60/275 train/calibration/test; seeds 42, 43, 44, 45, 46.
+Every base model is fitted on all 822 training rows; imputation/scaling are training-only.
+LR sigmoid calibration is fitted only on 60 calibration rows; base model frozen.
+SVM reuses current build_models (training-only probability CV), not older saved SVM artifacts.
+Confidence=max(predict_proba); accept if confidence >= fixed threshold.
+Backups answer exactly the cases first-stage LR skips; combined coverage is 100%.
+Fractions below are proportions, not percentages. N/A means an empty subset.
+
+SEED 42: EVERY MODEL ANSWERS ALL 275 TEST CASES
+                         model  correct  test_count  accuracy
+           logistic_regression      267         275    0.9709
+                 random_forest      274         275    0.9964
+                           svm      275         275    1.0000
+             gradient_boosting      274         275    0.9964
+logistic_regression_calibrated      267         275    0.9709
+
+SEEDS 42, 43, 44, 45, 46: FULL-COVERAGE ACCURACY (MEAN AND SAMPLE SD)
+                         model  accuracy_mean  accuracy_std
+           logistic_regression         0.9767        0.0071
+                 random_forest         0.9964        0.0000
+                           svm         1.0000        0.0000
+             gradient_boosting         0.9978        0.0020
+logistic_regression_calibrated         0.9789        0.0070
+
+SEED 42: FIXED-THRESHOLD ROUTING
+   variant  threshold            backup  answered  skipped  first_coverage  accepted_accuracy  first_skipped_accuracy  backup_skipped_accuracy  combined_accuracy  recovered_errors  introduced_errors  net_correct
+       raw     0.0000 gradient_boosting       275        0          1.0000             0.9709                     N/A                      N/A             0.9709                 0                  0            0
+       raw     0.0000     random_forest       275        0          1.0000             0.9709                     N/A                      N/A             0.9709                 0                  0            0
+       raw     0.6000 gradient_boosting       273        2          0.9927             0.9780                  0.0000                   1.0000             0.9782                 2                  0            2
+       raw     0.6000     random_forest       273        2          0.9927             0.9780                  0.0000                   1.0000             0.9782                 2                  0            2
+       raw     0.7000 gradient_boosting       267        8          0.9709             0.9963                  0.1250                   1.0000             0.9964                 7                  0            7
+       raw     0.7000     random_forest       267        8          0.9709             0.9963                  0.1250                   1.0000             0.9964                 7                  0            7
+       raw     0.8000 gradient_boosting       260       15          0.9455             1.0000                  0.4667                   0.9333             0.9964                 8                  1            7
+       raw     0.8000     random_forest       260       15          0.9455             1.0000                  0.4667                   0.9333             0.9964                 8                  1            7
+       raw     0.9000 gradient_boosting       250       25          0.9091             1.0000                  0.6800                   0.9600             0.9964                 8                  1            7
+       raw     0.9000     random_forest       250       25          0.9091             1.0000                  0.6800                   0.9600             0.9964                 8                  1            7
+       raw     0.9500 gradient_boosting       229       46          0.8327             1.0000                  0.8261                   0.9783             0.9964                 8                  1            7
+       raw     0.9500     random_forest       229       46          0.8327             1.0000                  0.8261                   0.9783             0.9964                 8                  1            7
+       raw     0.9900 gradient_boosting       141      134          0.5127             1.0000                  0.9403                   0.9925             0.9964                 8                  1            7
+       raw     0.9900     random_forest       141      134          0.5127             1.0000                  0.9403                   0.9925             0.9964                 8                  1            7
+calibrated     0.0000 gradient_boosting       275        0          1.0000             0.9709                     N/A                      N/A             0.9709                 0                  0            0
+calibrated     0.0000     random_forest       275        0          1.0000             0.9709                     N/A                      N/A             0.9709                 0                  0            0
+calibrated     0.6000 gradient_boosting       273        2          0.9927             0.9780                  0.0000                   1.0000             0.9782                 2                  0            2
+calibrated     0.6000     random_forest       273        2          0.9927             0.9780                  0.0000                   1.0000             0.9782                 2                  0            2
+calibrated     0.7000 gradient_boosting       271        4          0.9855             0.9852                  0.0000                   1.0000             0.9855                 4                  0            4
+calibrated     0.7000     random_forest       271        4          0.9855             0.9852                  0.0000                   1.0000             0.9855                 4                  0            4
+calibrated     0.8000 gradient_boosting       263       12          0.9564             1.0000                  0.3333                   1.0000             1.0000                 8                  0            8
+calibrated     0.8000     random_forest       263       12          0.9564             1.0000                  0.3333                   1.0000             1.0000                 8                  0            8
+calibrated     0.9000 gradient_boosting       258       17          0.9382             1.0000                  0.5294                   0.9412             0.9964                 8                  1            7
+calibrated     0.9000     random_forest       258       17          0.9382             1.0000                  0.5294                   0.9412             0.9964                 8                  1            7
+calibrated     0.9500 gradient_boosting       248       27          0.9018             1.0000                  0.7037                   0.9630             0.9964                 8                  1            7
+calibrated     0.9500     random_forest       248       27          0.9018             1.0000                  0.7037                   0.9630             0.9964                 8                  1            7
+calibrated     0.9900 gradient_boosting       200       75          0.7273             1.0000                  0.8933                   0.9867             0.9964                 8                  1            7
+calibrated     0.9900     random_forest       200       75          0.7273             1.0000                  0.8933                   0.9867             0.9964                 8                  1            7
+
+SEEDS 42, 43, 44, 45, 46: FIXED-THRESHOLD ROUTING MEANS
+   variant  threshold            backup  first_coverage_mean  accepted_accuracy_mean  first_skipped_accuracy_mean  backup_skipped_accuracy_mean  combined_accuracy_mean  combined_accuracy_std  delta_vs_first_mean  delta_vs_backup_mean
+       raw     0.0000 gradient_boosting               1.0000                  0.9767                          N/A                           N/A                  0.9767                 0.0071               0.0000               -0.0211
+       raw     0.0000     random_forest               1.0000                  0.9767                          N/A                           N/A                  0.9767                 0.0071               0.0000               -0.0196
+       raw     0.6000 gradient_boosting               0.9913                  0.9817                       0.4800                        1.0000                  0.9818                 0.0057               0.0051               -0.0160
+       raw     0.6000     random_forest               0.9913                  0.9817                       0.4800                        1.0000                  0.9818                 0.0057               0.0051               -0.0145
+       raw     0.7000 gradient_boosting               0.9738                  0.9925                       0.3774                        0.9778                  0.9920                 0.0070               0.0153               -0.0058
+       raw     0.7000     random_forest               0.9738                  0.9925                       0.3774                        0.9778                  0.9920                 0.0070               0.0153               -0.0044
+       raw     0.8000 gradient_boosting               0.9447                  1.0000                       0.5821                        0.9761                  0.9985                 0.0020               0.0218                0.0007
+       raw     0.8000     random_forest               0.9447                  1.0000                       0.5821                        0.9595                  0.9978                 0.0020               0.0211                0.0015
+       raw     0.9000 gradient_boosting               0.8938                  1.0000                       0.7727                        0.9779                  0.9978                 0.0020               0.0211                0.0000
+       raw     0.9000     random_forest               0.8938                  1.0000                       0.7727                        0.9653                  0.9964                 0.0000               0.0196                0.0000
+       raw     0.9500 gradient_boosting               0.8233                  1.0000                       0.8673                        0.9872                  0.9978                 0.0020               0.0211                0.0000
+       raw     0.9500     random_forest               0.8233                  1.0000                       0.8673                        0.9794                  0.9964                 0.0000               0.0196                0.0000
+       raw     0.9900 gradient_boosting               0.5069                  1.0000                       0.9526                        0.9955                  0.9978                 0.0020               0.0211                0.0000
+       raw     0.9900     random_forest               0.5069                  1.0000                       0.9526                        0.9926                  0.9964                 0.0000               0.0196                0.0000
+calibrated     0.0000 gradient_boosting               1.0000                  0.9789                          N/A                           N/A                  0.9789                 0.0070               0.0000               -0.0189
+calibrated     0.0000     random_forest               1.0000                  0.9789                          N/A                           N/A                  0.9789                 0.0070               0.0000               -0.0175
+calibrated     0.6000 gradient_boosting               0.9905                  0.9817                       0.6667                        1.0000                  0.9818                 0.0057               0.0029               -0.0160
+calibrated     0.6000     random_forest               0.9905                  0.9817                       0.6667                        1.0000                  0.9818                 0.0057               0.0029               -0.0145
+calibrated     0.7000 gradient_boosting               0.9796                  0.9919                       0.3200                        1.0000                  0.9920                 0.0065               0.0131               -0.0058
+calibrated     0.7000     random_forest               0.9796                  0.9919                       0.3200                        1.0000                  0.9920                 0.0065               0.0131               -0.0044
+calibrated     0.8000 gradient_boosting               0.9535                  1.0000                       0.5406                        0.9875                  0.9993                 0.0016               0.0204                0.0015
+calibrated     0.8000     random_forest               0.9535                  1.0000                       0.5406                        0.9875                  0.9993                 0.0016               0.0204                0.0029
+calibrated     0.9000 gradient_boosting               0.9215                  1.0000                       0.7222                        0.9795                  0.9985                 0.0020               0.0196                0.0007
+calibrated     0.9000     random_forest               0.9215                  1.0000                       0.7222                        0.9609                  0.9971                 0.0016               0.0182                0.0007
+calibrated     0.9500 gradient_boosting               0.8713                  1.0000                       0.8257                        0.9823                  0.9978                 0.0020               0.0189                0.0000
+calibrated     0.9500     random_forest               0.8713                  1.0000                       0.8257                        0.9711                  0.9964                 0.0000               0.0175                0.0000
+calibrated     0.9900 gradient_boosting               0.7047                  1.0000                       0.9282                        0.9927                  0.9978                 0.0020               0.0189                0.0000
+calibrated     0.9900     random_forest               0.7047                  1.0000                       0.9282                        0.9877                  0.9964                 0.0000               0.0175                0.0000
+
+SEED 42: MATCHED COVERAGE (LABEL-FREE TOP-K, TIES BY ROW ID)
+ target_coverage    variant            backup  answered  first_coverage  accepted_accuracy  first_skipped_accuracy  backup_skipped_accuracy  combined_accuracy
+          0.6000        raw gradient_boosting       165          0.6000             1.0000                  0.9273                   0.9909             0.9964
+          0.6000        raw     random_forest       165          0.6000             1.0000                  0.9273                   0.9909             0.9964
+          0.7000        raw gradient_boosting       193          0.7018             1.0000                  0.9024                   0.9878             0.9964
+          0.7000        raw     random_forest       193          0.7018             1.0000                  0.9024                   0.9878             0.9964
+          0.8000        raw gradient_boosting       220          0.8000             1.0000                  0.8545                   0.9818             0.9964
+          0.8000        raw     random_forest       220          0.8000             1.0000                  0.8545                   0.9818             0.9964
+          0.9000        raw gradient_boosting       248          0.9018             1.0000                  0.7037                   0.9630             0.9964
+          0.9000        raw     random_forest       248          0.9018             1.0000                  0.7037                   0.9630             0.9964
+          0.9500        raw gradient_boosting       261          0.9491             1.0000                  0.4286                   0.9286             0.9964
+          0.9500        raw     random_forest       261          0.9491             1.0000                  0.4286                   0.9286             0.9964
+          1.0000        raw gradient_boosting       275          1.0000             0.9709                     N/A                      N/A             0.9709
+          1.0000        raw     random_forest       275          1.0000             0.9709                     N/A                      N/A             0.9709
+          0.6000 calibrated gradient_boosting       165          0.6000             1.0000                  0.9273                   0.9909             0.9964
+          0.6000 calibrated     random_forest       165          0.6000             1.0000                  0.9273                   0.9909             0.9964
+          0.7000 calibrated gradient_boosting       193          0.7018             1.0000                  0.9024                   0.9878             0.9964
+          0.7000 calibrated     random_forest       193          0.7018             1.0000                  0.9024                   0.9878             0.9964
+          0.8000 calibrated gradient_boosting       220          0.8000             1.0000                  0.8545                   0.9818             0.9964
+          0.8000 calibrated     random_forest       220          0.8000             1.0000                  0.8545                   0.9818             0.9964
+          0.9000 calibrated gradient_boosting       248          0.9018             1.0000                  0.7037                   0.9630             0.9964
+          0.9000 calibrated     random_forest       248          0.9018             1.0000                  0.7037                   0.9630             0.9964
+          0.9500 calibrated gradient_boosting       261          0.9491             1.0000                  0.4286                   1.0000             1.0000
+          0.9500 calibrated     random_forest       261          0.9491             1.0000                  0.4286                   1.0000             1.0000
+          1.0000 calibrated gradient_boosting       275          1.0000             0.9709                     N/A                      N/A             0.9709
+          1.0000 calibrated     random_forest       275          1.0000             0.9709                     N/A                      N/A             0.9709
+
+SEEDS 42, 43, 44, 45, 46: MATCHED-COVERAGE MEANS
+ target_coverage    variant            backup  first_coverage_mean  accepted_accuracy_mean  first_skipped_accuracy_mean  backup_skipped_accuracy_mean  combined_accuracy_mean
+          0.6000        raw gradient_boosting               0.6000                  1.0000                       0.9418                        0.9945                  0.9978
+          0.6000        raw     random_forest               0.6000                  1.0000                       0.9418                        0.9909                  0.9964
+          0.7000        raw gradient_boosting               0.7018                  1.0000                       0.9220                        0.9927                  0.9978
+          0.7000        raw     random_forest               0.7018                  1.0000                       0.9220                        0.9878                  0.9964
+          0.8000        raw gradient_boosting               0.8000                  1.0000                       0.8836                        0.9891                  0.9978
+          0.8000        raw     random_forest               0.8000                  1.0000                       0.8836                        0.9818                  0.9964
+          0.9000        raw gradient_boosting               0.9018                  1.0000                       0.7630                        0.9778                  0.9978
+          0.9000        raw     random_forest               0.9018                  1.0000                       0.7630                        0.9630                  0.9964
+          0.9500        raw gradient_boosting               0.9491                  1.0000                       0.5429                        0.9714                  0.9985
+          0.9500        raw     random_forest               0.9491                  1.0000                       0.5429                        0.9571                  0.9978
+          1.0000        raw gradient_boosting               1.0000                  0.9767                          N/A                           N/A                  0.9767
+          1.0000        raw     random_forest               1.0000                  0.9767                          N/A                           N/A                  0.9767
+          0.6000 calibrated gradient_boosting               0.6000                  1.0000                       0.9473                        0.9945                  0.9978
+          0.6000 calibrated     random_forest               0.6000                  1.0000                       0.9473                        0.9909                  0.9964
+          0.7000 calibrated gradient_boosting               0.7018                  1.0000                       0.9293                        0.9927                  0.9978
+          0.7000 calibrated     random_forest               0.7018                  1.0000                       0.9293                        0.9878                  0.9964
+          0.8000 calibrated gradient_boosting               0.8000                  1.0000                       0.8945                        0.9891                  0.9978
+          0.8000 calibrated     random_forest               0.8000                  1.0000                       0.8945                        0.9818                  0.9964
+          0.9000 calibrated gradient_boosting               0.9018                  1.0000                       0.7852                        0.9852                  0.9985
+          0.9000 calibrated     random_forest               0.9018                  1.0000                       0.7852                        0.9704                  0.9971
+          0.9500 calibrated gradient_boosting               0.9491                  1.0000                       0.5857                        1.0000                  1.0000
+          0.9500 calibrated     random_forest               0.9491                  1.0000                       0.5857                        0.9857                  0.9993
+          1.0000 calibrated gradient_boosting               1.0000                  0.9789                          N/A                           N/A                  0.9789
+          1.0000 calibrated     random_forest               1.0000                  0.9789                          N/A                           N/A                  0.9789
+
+SEEDS 42, 43, 44, 45, 46: LR PROBABILITY METRICS
+   variant  accuracy_mean  log_loss_mean  brier_score_mean  ece_10_bins_mean
+       raw         0.9767         0.0580            0.0143            0.0355
+calibrated         0.9789         0.0468            0.0132            0.0280
+
+Interpretation: evaluate gains against first-model and backup-only baselines.
+Recovered errors minus newly introduced errors equals the net change in correct answers.
+Calibration may change predicted labels and confidence ordering; it need not improve results.
+Matched coverage fixes k=floor(target_coverage * 275 + 0.5), then ranks confidence without labels.
+This is a comparison diagnostic, not a deployable threshold chosen on test data.
+Thresholds, target coverages, models, and seeds are fixed before evaluating these runs.
+Means/SDs describe 5 overlapping splits, not independent trials or confidence intervals.
+Subset means exclude empty subsets; summary *_count columns show contributing splits.
+The Breast Cancer seed-42 test was previously inspected; these are exploratory comparisons.
+No operating threshold or best model is selected from these test results.

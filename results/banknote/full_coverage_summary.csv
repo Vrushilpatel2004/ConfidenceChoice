@@ -1,0 +1,6 @@
+model,accuracy_mean,accuracy_std,accuracy_count
+logistic_regression,0.9767272727272728,0.007088577705315643,5
+random_forest,0.9963636363636363,0.0,5
+svm,1.0,0.0,5
+gradient_boosting,0.9978181818181818,0.001991718390927892,5
+logistic_regression_calibrated,0.978909090909091,0.0069946851133350875,5

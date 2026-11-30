@@ -12,8 +12,8 @@ from src.evaluation import probability_metrics, reliability_bins
 
 
 class DatasetTests(unittest.TestCase):
-    def test_only_breast_cancer_is_enabled(self):
-        self.assertEqual(DATASETS, ("breast_cancer",))
+    def test_three_requested_datasets_are_enabled(self):
+        self.assertEqual(DATASETS, ("breast_cancer", "pima", "banknote"))
         with self.assertRaises(ValueError):
             load_dataset("unsupported")
 
@@ -33,7 +33,8 @@ class DatasetTests(unittest.TestCase):
                 for features, labels in ((train, yt), (cal, yc), (test, ye)):
                     self.assertTrue(features.index.equals(labels.index))
                     self.assertEqual(set(labels), set(y))
-                    self.assertFalse(features.isna().any().any())
+                    if name != "pima":
+                        self.assertFalse(features.isna().any().any())
                 self.assertLess(abs(len(train) / len(X) - 0.6), 0.02)
 
 

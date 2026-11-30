@@ -21,6 +21,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 from sklearn.model_selection import StratifiedKFold
+from sklearn.impute import SimpleImputer
 
 try:
     from .data import load_data
@@ -31,17 +32,24 @@ except ImportError:  # Also support python src/baseline.py.
 DEFAULT_OUTPUT = Path(__file__).resolve().parent.parent / "results" / "baseline"
 
 
-def build_models(random_state=42):
+def build_models(random_state=42, impute_missing=False):
     """Return fresh, reproducible estimators with training-only preprocessing."""
+    def scaled(estimator):
+        steps = [SimpleImputer(strategy="median")] if impute_missing else []
+        return make_pipeline(*steps, StandardScaler(), estimator)
+
+    forest = RandomForestClassifier(n_estimators=200, random_state=random_state)
+    if impute_missing:
+        forest = make_pipeline(SimpleImputer(strategy="median"), forest)
     return {
-        "logistic_regression": make_pipeline(
-            StandardScaler(), LogisticRegression(max_iter=2000, random_state=random_state)
+        "logistic_regression": scaled(
+            LogisticRegression(max_iter=2000, random_state=random_state)
         ),
-        "random_forest": RandomForestClassifier(n_estimators=200, random_state=random_state),
+        "random_forest": forest,
         # Training-only out-of-fold probability estimation replaces deprecated
         # SVC(probability=True). Scaling is inside CV to prevent fold leakage.
         "svm": CalibratedClassifierCV(
-            make_pipeline(StandardScaler(), SVC(random_state=random_state)),
+            scaled(SVC(random_state=random_state)),
             method="sigmoid",
             cv=StratifiedKFold(n_splits=5, shuffle=True, random_state=random_state),
             ensemble=False,

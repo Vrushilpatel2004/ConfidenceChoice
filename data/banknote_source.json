@@ -1,0 +1,23 @@
+{
+  "name": "UCI Banknote Authentication",
+  "plot_title": "Banknote Authentication",
+  "filename": "data_banknote_authentication.txt",
+  "source_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/00267/data_banknote_authentication.txt",
+  "dataset_url": "https://archive.ics.uci.edu/dataset/267/banknote+authentication",
+  "citation": "Lohweg, V. (2012). Banknote Authentication. UCI Machine Learning Repository. DOI:10.24432/C55P57.",
+  "license": "CC BY 4.0",
+  "class_labels": {
+    "0": "genuine",
+    "1": "forged"
+  },
+  "class_label_note": "Original numeric codes preserved. The genuine=0/forged=1 interpretation follows the LMU KOSMOS loader; UCI's variable table does not explicitly map the codes.",
+  "class_label_source": "https://docs.6gqt.mobile.ifi.lmu.de/api/kosmos/ml/datasets/banknote_dataset/index.html",
+  "raw_sha256": "d0539aaed2139ba7a587b3e34fb345ce503ff7d5d33dbf9912d8e195ce425cb9",
+  "expected_rows": 1372,
+  "expected_features": 4,
+  "class_counts": {
+    "0": 762,
+    "1": 610
+  },
+  "format": "Original headerless UCI CSV bytes; last column is class."
+}

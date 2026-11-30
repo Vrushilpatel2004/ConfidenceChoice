@@ -1,0 +1,46 @@
+{
+  "dataset": "banknote",
+  "passed": true,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "prediction_rows": 1375,
+  "standalone_rows": 25,
+  "selective_rows": 70,
+  "cascade_rows": 140,
+  "matched_rows": 120,
+  "checks": [
+    "source and data hashes",
+    "split disjointness and exact row IDs",
+    "training preprocessing statistics",
+    "frozen-calibration runtime checks",
+    "probability/label/confidence alignment",
+    "threshold >= boundary",
+    "matched answered counts",
+    "empty-subset N/A",
+    "accepted correct + routed backup correct",
+    "recovered and introduced errors",
+    "aggregate means, sample SDs, and counts",
+    "paired matched comparisons"
+  ],
+  "input_sha256": {
+    "full_coverage.csv": "952e459d3e887a13761661544170a5bc662b50cbcc899c0096e381dc8b94c7a9",
+    "calibration_metrics.csv": "18232b6cf6fe6fb416b313df4d3178ce31e0cf771c997c70b5f08a2c49d3d47d",
+    "abstention.csv": "f87b1859b78b22710b05321182e63c67a9d8a0b17b322a0482eb447849e706f3",
+    "cascade_thresholds.csv": "4c54cce1e6146c930fab2706869ada0f5894681338b448501dfc422757cc0baa",
+    "matched_coverage.csv": "172a0c915cfd97cf5200d67c31480e8f17e5b5fd566c10a4c927ed2cb1f228d8",
+    "reliability.csv": "605cce3b964548a7437a9a0c930af0e0c58e094cd877f0d0f50dae05607632d7",
+    "test_predictions.csv": "1615dd2f22a070cf8cb2d1e85a79f1349446af56b02b28f47ce2dec6cb15b8b0",
+    "routing.csv": "068c4d0fe248042bb1100cc53fb7a9e361614961c54a8b26ec031fea699fd7cc",
+    "full_coverage_summary.csv": "f4903173e2c5b3068978f1c64a2a86186064659d5b69b3fd2b4c21f15ea0f40b",
+    "calibration_metrics_summary.csv": "76bdda6c76289d9d594c437d9bcc95ebb51bae8576576fe5b2d3ac5786fca03c",
+    "cascade_thresholds_summary.csv": "cabc035f5c0bb4f14f12130c23deedd8fbc1df50fa5290339918c62587335b08",
+    "matched_coverage_summary.csv": "b8c2d8f3c05e42e31e17f2753f9a39365b9be0afedbe71c2ea364d59f60e3283",
+    "cascade_outcomes.csv": "bfdf048b69a43d1b963db7dd2dbfef117112c166e6a6434a2a5b94257e918049",
+    "matched_calibration_comparison.csv": "0da6f72a08c2ffba4c56e7ecead98809df2718a43366db5aa04cc5aaeecb215a"
+  }
+}
